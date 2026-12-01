@@ -1,0 +1,155 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle ambient background mesh */
+.nt-radial-bg {
+  background-color: #061015;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(53, 214, 161, 0.13), transparent 70%),
+    radial-gradient(circle at 85% 25%, rgba(185, 255, 121, 0.05), transparent 45%),
+    radial-gradient(circle at 15% 65%, rgba(230, 182, 90, 0.04), transparent 50%);
+}
+
+/* Primary mint gradient button */
+.nt-btn-mint {
+  background: linear-gradient(135deg, #b9ff79 0%, #35d6a1 100%);
+  color: #05130d;
+  transition: transform 180ms var(--ease-out-expo), box-shadow 220ms var(--ease-out-expo), filter 180ms ease;
+}
+.nt-btn-mint:hover {
+  box-shadow: 0 8px 28px -6px rgba(53, 214, 161, 0.45);
+  filter: brightness(1.04);
+}
+.nt-btn-mint:active {
+  transform: scale(0.97);
+}
+
+/* Gold PRO button */
+.nt-btn-gold {
+  background: linear-gradient(135deg, #ffd479 0%, #e6b65a 100%);
+  color: #161004;
+  transition: transform 180ms var(--ease-out-expo), box-shadow 220ms var(--ease-out-expo), filter 180ms ease;
+}
+.nt-btn-gold:hover {
+  box-shadow: 0 8px 28px -6px rgba(230, 182, 90, 0.45);
+  filter: brightness(1.04);
+}
+.nt-btn-gold:active {
+  transform: scale(0.97);
+}
+
+/* Magnetic specular sheen sweep */
+.nt-sheen {
+  position: relative;
+  overflow: hidden;
+}
+.nt-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-110%) skewX(-18deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transition: transform 550ms var(--ease-out-expo);
+  pointer-events: none;
+}
+.nt-sheen:hover::after {
+  transform: translateX(120%) skewX(-18deg);
+}
+
+/* GPU-composited reveal animation */
+.nt-reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 520ms var(--ease-out-expo), transform 520ms var(--ease-out-expo);
+  will-change: opacity, transform;
+}
+.nt-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Ticker gentle scroll */
+@keyframes nt-float-slow {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -8px, 0); }
+}
+.nt-float-slow {
+  animation: nt-float-slow 5.5s ease-in-out infinite;
+}
+
+@keyframes nt-ticker {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+.nt-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: nt-ticker 36s linear infinite;
+}
+.nt-ticker-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nt-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .nt-float-slow,
+  .nt-ticker-track {
+    animation: none !important;
+  }
+  .nt-sheen::after {
+    display: none !important;
+  }
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #061015;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(53, 214, 161, 0.22);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(53, 214, 161, 0.38);
+}

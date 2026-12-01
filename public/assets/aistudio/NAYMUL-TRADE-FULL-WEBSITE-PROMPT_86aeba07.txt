@@ -1,0 +1,106 @@
+=====================================================================
+MASTER PROMPT — "NAYMUL TRADE" digital-product store with license keys
+(Copy everything below the line into any AI coding assistant.
+ Tip: if the AI stops half-way, reply "continue" or ask it to build one
+ numbered section at a time, then test.)
+=====================================================================
+
+ROLE
+You are a senior full-stack engineer and UI designer. Build a complete, production-ready website for a Bangladeshi trading-education brand called "NAYMUL TRADE" that sells DIGITAL products (PDF books, Excel journals, strategy guides) and a PRO web app. Deliver real, working code (not a mock-up), a ready-to-upload ZIP structure, and a Bengali README for a non-technical owner.
+
+TECH STACK (strict)
+- Front end: plain HTML + CSS + vanilla JavaScript. No React, no build step, no npm needed by the owner.
+- Back end: PHP 8+ with PDO + SQLite (one .sqlite file). Must run on ordinary cPanel shared hosting with HTTPS. No Node, no Composer, no MySQL.
+- Only external resource allowed: Google Fonts. Everything else local.
+- Code must be readable and commented. No placeholder "TODO" in core flows.
+
+BRAND & DESIGN
+- Dark, premium fintech look. Background near-black deep green (#061015 style), subtle radial green glows, panels slightly lighter with 1px borders, large rounded corners (16–22px).
+- Accent colors: mint/lime green (#b9ff79 -> #35d6a1 gradient) for primary buttons; gold (#e6b65a / #ffd479) for PRO / sale / "Black Friday" elements; red only for errors.
+- Fonts: serif display font for big headlines (e.g. Playfair/Newsreader), clean sans (Inter/DM Sans) for body, Space Grotesk for numbers/prices/headings in app-like areas.
+- Logo is text: "NAYMUL" + "TRADE" (TRADE in accent green).
+- Smooth scroll-reveal animations, hover lift on cards, a subtle custom cursor glow (disable on touch). Respect prefers-reduced-motion.
+- Tone of copy: calm, disciplined, honest. Always include "educational content, not financial advice, no profit guarantee".
+- Fully responsive: must have NO horizontal scroll at 360px, 768px, 1280px. Header collapses to a hamburger menu below 1100px; on very small screens the header action buttons shrink. Grids go 3 -> 2 -> 1 columns. Tables inside admin scroll inside their own container. Test at 360/390/768/1024/1280.
+
+PAGES (all share the same header, footer, announcement bar)
+1. index.html — Hero ("Trade with a Clear Mind. Build Better Habits."), animated coin/crystal art, live-looking market ticker strip, stats (31 days journal routine, 5 guides, mindset-first), featured products, journey steps, journal promo, Black Friday PRO banner, FAQ teaser, newsletter/WhatsApp CTA.
+2. shop.html — product grid with auto-generated category filter buttons (from product categories), search optional, "PRO app" highlight card, trust row (instant unlock with license key, secure, support on WhatsApp).
+3. product.html?id=... — gallery with thumbnails, price box (list price crossed out, sale price, % off, countdown if offer active), "what you get" bullet list, chips, format, "Add to cart" and "Buy now", included-items for bundles, FAQ.
+4. cart.html — cart in localStorage, quantity fixed at 1 per digital product, remove, BDT/USD toggle, totals, "Checkout".
+5. checkout.html — name, phone/WhatsApp, email, payment method (bKash, Nagad, Rocket, Bank, Binance Pay, USDT TRC20, PayPal), the owner's payment numbers shown for the chosen method, field for Transaction ID (TrxID, required) and sender number, terms checkbox. Submit -> POST api/order.php -> redirect to order.html (status page).
+6. order.html — customer checks order by Order ID + phone. Shows status Pending / Approved / Rejected. When Approved and the setting allows, shows the license key with Copy + "Unlock now" button.
+7. access.html (menu button "🔑 Pro Access") — LICENSE KEY BOX. Input NTP-XXXX-XXXX-XXXX (auto-uppercase, accepts ?key= in URL for one-tap unlock). On success the page becomes "My Library": every purchased product with a Download button, plus "Open PRO App" if the key includes PRO. Sign-out button. Friendly errors: invalid / revoked / device limit reached.
+8. pro.html — sales page for NAYMUL TRADE PRO (trading journal & analytics PWA): hero, screenshots, feature grid, comparison table (free journal vs PRO), pricing card with countdown, order form (same API), FAQ. Price example: list $300, Black Friday -70% = $90 (convert to BDT with an admin-set rate, e.g. 122).
+9. about.html, learning.html (free lessons), journal.html (free browser trading journal: trade form, P/L summary, calendar, CSV export, localStorage), calculator.html (position size, risk/reward, pip value, compound growth), faq.html, contact.html (WhatsApp + email), privacy.html, terms.html, refund.html, 404.
+10. /pro/ (or /app/) — the PRO web app (installable PWA with manifest + service worker + icons). Served ONLY through a PHP gate (see License system). Contains dashboard, calendar, reports, journal, notebook, calculators, dark/light theme, CSV import, JSON backup.
+
+SHOP / PRODUCT DATA (seed these products; admin can edit everything)
+- Complete Trader Library (bundle of all below) 1999 BDT (list 6150)
+- Starter Bundle 999 (list 3250)
+- Trading Psychology Complete Guide, BN+EN PDF — 400 (list 1000)
+- Forex Trading Journal Pro (Excel) — 600 (list 1500)
+- 31-Day Trading Journal, Strategy Edition (Excel) — 400 (list 1000)
+- 31-Day Trading Journal, Screenshot Edition (Excel) — 320 (list 800)
+- Intraday Trading Playbook (PDF + infographic PNG) — 300 (list 750)
+- NAYMUL Liquidity Sell Strategy (PDF EN + BN) — 200 (list 500)
+- NAYMUL Momentum & Liquidity Guide (PDF EN + BN) — 240 (list 600)
+- NAYMUL TRADE PRO app (website feature, lifetime) — $90 (list $300)
+Each product: id, name, category, badge, tagline, short text, long description, bullets, chips, format, list price, sale price, price-after-offer, cover image, preview images, included product ids (bundles), type (download | pro feature), enabled flag, sort order.
+Prices: effective price = sale price while the global offer end time is in the future, otherwise "price after offer" (or list price).
+
+LICENSE & DELIVERY SYSTEM (the core — implement exactly)
+Flow:
+ 1. Customer pays manually (bKash/Nagad/etc.) and submits order + TrxID. Order status = pending. Server recalculates prices; never trust browser totals. Reject duplicate TrxID.
+ 2. Owner is notified automatically on their own WhatsApp (CallMeBot free API) and/or Telegram bot; the customer does not need to message anyone. Settings page has fields + "send test message" button.
+ 3. Owner opens Admin -> Orders, verifies payment in bKash/Nagad, clicks "Approve + key". Server creates a license key (format NTP-XXXX-XXXX-XXXX, unambiguous alphabet, crypto-random) tied to the order's products. If the owner imported a stock of pre-made keys, the next unused key is used instead.
+ 4. Key reaches the customer either on the order page (if enabled) or via a one-tap "Send key on WhatsApp" button (wa.me link with a prefilled message containing the key and an unlock link).
+ 5. Customer enters the key in the Pro Access key box. Server creates a device session (random 32-byte token, only its SHA-256 stored, HttpOnly + SameSite cookie). Default limit 2 devices per key (admin-changeable); extra devices are refused. Owner gets a "key activated" alert.
+ 6. Every protected request re-checks the database: session exists AND key.status = active. So when the owner clicks REVOKE, access stops immediately (downloads, library, PRO app). Restore re-enables. "Reset devices" clears sessions.
+Protection rules:
+ - Product files live in a private storage folder (ideally above the web root, configurable). Block it with .htaccess "Require all denied" as a fallback and add a Dashboard security check that warns if the folder is reachable by URL.
+ - Files are stored with random names; downloads stream through download.php after the entitlement check (key includes product, directly or through a bundle), with Content-Disposition: attachment, nosniff, resumable Range support, and a download log.
+ - The PRO app source is also in private storage; /pro/index.php prints it only for a valid key that includes a PRO-feature product; otherwise shows a lock screen with a key box. Service worker is network-first so a revoked key is noticed when online.
+ - Rate limits: login attempts, key activation attempts, order submissions, order-status lookups.
+ - Never expose the owner's key list publicly. Provide "Import keys" in admin (paste text, regex-extract keys, store as unused stock).
+
+ADMIN PANEL (/admin/, PHP, mobile-friendly, dark theme)
+- First-run installer (install.php): owner chooses username + strong password + WhatsApp number; creates DB, seeds products, then tells the owner to delete install.php. Passwords hashed with password_hash. CSRF token on every POST, session regenerate on login, brute-force limit.
+- Dashboard: pending orders, approved orders, revenue (all-time and 30 days), active/revoked/unused keys, downloads served, product counts split by type (downloadable / PRO feature / without file), recent orders, warnings (payment numbers not set, alerts not set, storage exposed).
+- Orders: list + filter by status; each row shows customer, items, amount, method, TrxID, sender; buttons Approve (with a confirm that reminds the owner to check the TrxID), Reject (reason), Delete (non-approved), Chat on WhatsApp, Send key.
+- Licenses & Access: list/search keys; status pills (active/revoked/unused); devices used/max; last used; Revoke / Restore / Reset devices / Edit products & max devices & note / Delete; "Create key manually" (choose customer + products) and "Import existing keys".
+- Products: card grid with type tags (DOWNLOAD / PRO APP / BUNDLE / NO FILE / HIDDEN), add/edit/hide/delete/reorder. Edit form: name, category (datalist), badge, tagline, short + long description, bullets (one per line), chips (comma), format, prices (sale, list, after-offer, BDT or USD), cover upload, multiple preview uploads (remove individually), private file upload (shows server upload limit) OR pick a file the owner put in storage/files by FTP, tick "Unlocks PRO app", bundle checklist, "visible in shop". Validate image types with getimagesize and whitelist file extensions; random filenames.
+- Settings: store name, WhatsApp, email, site URL, payment numbers for each method, USD->BDT rate, offer end datetime (Asia/Dhaka), main PRO product, devices per key, "show key on order page after approval" yes/no, WhatsApp/Telegram alert credentials + test button, webhook URL + secret for optional gateway auto-approval (POST order_id + secret -> approve), change password.
+- Be honest in the UI: real automatic bKash/Nagad verification needs a merchant payment gateway (bKash PGW, UddoktaPay, SSLCommerz). Without it, approval is one click by the owner.
+
+DATABASE (SQLite, create with CREATE TABLE IF NOT EXISTS)
+settings(k,v); products(...fields above...); orders(id like NT+6 chars, created, name, phone, email, items JSON, total_bdt, currency, amount_text, method, trx, sender, status, key_id, note, ip, decided_at); keys(id, key UNIQUE, status unused|active|revoked, order_id, name, phone, email, products JSON, max_devices, note, created, first_used, last_used, revoked_at); sessions(token_hash, key_id, ua, ip, created, last_seen); downloads(id,key_id,product_id,ip,at); attempts(kind,ip,at) for rate limits.
+
+API ENDPOINTS (JSON)
+config.js.php + catalog output as JavaScript (public settings and enabled products) so pages need no async loading; order.php (POST); order-status.php (GET id+phone); activate/redeem.php (POST key); me.php (library or sign-out); download.php?id=; webhook.php (optional). Server validates everything, returns {ok:false,error:"..."} with clear messages.
+If the products table is empty, the shop must fall back to a built-in static catalog.js so it is never blank.
+
+SECURITY CHECKLIST
+Prepared statements only; escape all output; uploads whitelisted and non-executable (deny PHP in upload folders); .htaccess with Options -Indexes and security headers; cookies HttpOnly/SameSite/Secure on HTTPS; no secrets in git or in the ZIP (installer asks for them); timing-safe comparisons; robots.txt disallowing /admin/, /api/, /pro/, /storage/; noindex on account/order pages.
+
+SEO & TRUST
+Unique title/description per page, Open Graph tags, JSON-LD Product schema on product pages, sitemap.xml, canonical URLs with a YOUR-DOMAIN.com placeholder, Privacy/Terms/Refund pages stating: digital goods, instant delivery after payment verification, refund policy as the owner decides, educational only. Include a copyright note: only sell content the owner has the right to sell.
+
+ACCEPTANCE TESTS (run them and show results)
+1. Fresh install via install.php works; admin login works; wrong password is limited after repeated tries.
+2. Shop shows all seeded products; filters work; cart -> checkout -> order saved; owner alert attempted.
+3. Approve order -> key appears; entering key unlocks the right products only; a product not in the key returns 403; download works with Range.
+4. Without a key, /pro/ and download.php are blocked; with a PRO key /pro/ opens.
+5. Revoke -> immediately: library empty, download 401/403, /pro/ locked. Restore -> works again.
+6. Third device on a 2-device key is refused; Reset devices fixes it.
+7. Admin can add a new product with cover + file and it appears in the shop and in a purchased library.
+8. No horizontal overflow at 360px and 768px on every page and in admin (automated check with Playwright).
+9. Direct URLs to storage/files and storage/app are blocked.
+
+DELIVERABLES
+- Full source tree and a ZIP, organized as: public pages, assets/(css,js,images), api/, admin/, pro/ (gate), storage/ (private: data, files, app, seed).
+- README-BN.txt in simple Bengali: hosting requirements, upload steps, installer, first settings to fill, how to import keys, how to add a product, daily order workflow, how to revoke, how to enable WhatsApp alerts, how to move storage out of public_html, backup advice, honest limitations (a customer can still share a file after downloading; offline PWA copy works until the user goes online; gateway needed for fully automatic payments).
+- At the end, list exactly what you tested and what you could not test.
+
+WORKING STYLE
+Ask no more than 3 clarifying questions, then build. Build in this order: database + libraries, installer, public API, admin panel, shop pages, license box + library, PRO gate, responsive/SEO pass, tests, README. After each stage briefly say what works.
